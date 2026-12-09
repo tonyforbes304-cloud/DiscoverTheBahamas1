@@ -1,0 +1,44 @@
+.hero{
+    background:url('/images/space.jpg');
+    background-size:cover;
+    background-position: center;
+    min-height: 28.125em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:48px;
+    font-weight:bold;
+}
+
+.hero p{
+    font-size:20px;
+}
+
+.card{
+    border:none;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+}
+
+.card-img-top{
+    height: 220px;
+    object-fit:cover;
+}
+
+.facts-section{
+    background-color: #87cffd;
+    padding:60px 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}

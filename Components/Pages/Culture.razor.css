@@ -1,0 +1,123 @@
+/* Page Container */
+.culture-page {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3.5rem;
+}
+
+/* Main Page Heading */
+.bahamas-culture {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #002333;
+    margin: 0 auto 2.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 4px solid #ffc72c; 
+}
+
+/* 2-Column Responsive Card Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    align-items: stretch;
+}
+
+/* Uniform Card Base */
+.culture-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 35, 51, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.culture-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(0, 35, 51, 0.14);
+}
+
+/* Bahamian Flag Color Top Accents */
+.accent-aqua {
+    border-top: 8px solid #00778b;
+}
+
+.accent-gold {
+    border-top: 8px solid #ffc72c;
+}
+
+.accent-navy {
+    border-top: 8px solid #002333;
+}
+
+/* Card Header */
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #002333;
+    margin: 0;
+    padding: 1.5rem 1.75rem 1.1rem;
+    line-height: 1.3;
+}
+
+/* Card Images */
+.card-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Side-by-side Food Images inside Cuisine Card */
+.food-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background-color: #e2e8f0;
+}
+
+.food-images .card-img {
+    height: 260px;
+}
+
+/* Card Text Area */
+.card-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+    flex-grow: 1;
+}
+
+.card-body p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: #334155;
+}
+
+.card-body em {
+    color: #00778b;
+    font-weight: 600;
+}
+
+/* Mobile Layout: Stack into 1 Column */
+@media (max-width: 850px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bahamas-culture {
+        font-size: 2rem;
+    }
+
+    .card-title,
+    .card-body {
+        padding-left: 1.35rem;
+        padding-right: 1.35rem;
+    }
+
+    .food-images {
+        grid-template-columns: 1fr;
+    }
+}

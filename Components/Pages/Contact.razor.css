@@ -1,0 +1,100 @@
+/* Page Heading */
+h3 {
+    font-family: "Century Schoolbook";
+    justify-content: center;
+    text-align: center;
+    max-width: 500px;
+    margin: 2rem auto 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Form Card Container */
+::deep form {
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    padding: 2rem;
+    background-color: #009cff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* Vertical Field Stack */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Labels */
+.contact-form label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.35rem;
+}
+
+/* Blazor InputText & InputTextArea */
+.contact-form ::deep input,
+.contact-form ::deep textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #111827;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-form ::deep input:focus,
+.contact-form ::deep textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.contact-form ::deep textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Blazor Validation Error State */
+.contact-form ::deep .invalid {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+
+/* Confirmation Message (<p>@status</p>) */
+p {
+    max-width: 500px;
+    margin: 1rem auto;
+    padding: 0.9rem 1.2rem;
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Mobile Margins */
+@media (max-width: 540px) {
+    h3,
+    ::deep form,
+    p {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    ::deep form {
+        padding: 1.5rem;
+    }
+}

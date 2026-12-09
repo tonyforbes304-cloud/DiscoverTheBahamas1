@@ -1,0 +1,84 @@
+﻿@page "/islands"
+@using DiscoverTheBahamas1.Components.Pages
+
+@namespace DiscoverTheBahamas1.Components
+
+@rendermode InteractiveServer
+
+<PageTitle>Explore Our Islands</PageTitle>
+
+
+    <h2 class="island-bahamas">Explore Our Islands</h2>
+    <p class="discover">Discover the beautiful islands of The Bahamas.</p>
+    
+<input class="form control mb-4"
+       placeholder="Search for an Island...."
+       @bind="searchText"
+       @bind:event="oninput"  />
+
+<div class="mb-4">
+    <label class="form-label">Select a Region</label>
+    <select class="form-select" @bind="selectRegion">
+        
+        <option value="All">All Bahamas</option>
+        <option value="Northern Bahamas">Northern Bahamas</option>
+        <option value="Central Bahamas">Central Bahamas</option>
+        <option value="Southern Bahamas">Southern Bahamas</option>
+
+    </select>
+</div>
+
+<div class="container m-5">
+    <div class="row">
+        @foreach (var island in filteredIslands)
+        {
+            <div class="col-6 mb-4 md-4">
+                <div class="card h-100">
+                    <img src="@island.Image" style="width: auto; height: 25em" class=" card-top" alt="@island.Name">
+                    <div class="card-body">
+                        <h4>@island.Name</h4>
+                        <p>@island.Description</p>
+                        <a href="/islands/@island.Slug" class="btn btn-primary" >
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+  @*  @if (selectedIsland != null)
+    {
+            <div class="alert alert-info mt-4">
+                 <h3>@selectedIsland.Name</h3>
+                 <p>@selectedIsland.Description</p>
+                 <button class="btn btn secondary" @onclick="closeDetails">Close</button>
+            </div>
+    }*@
+</div>
+
+@code
+{
+    private string searchText = "";
+    private Island? selectedIsland;
+    private string selectRegion = "All";
+    private List<Island>featuredIslands = IslandData.Islands;
+
+
+    private IEnumerable<Island> filteredIslands =>
+       featuredIslands.Where(i => (selectRegion == "All" || i.Region == selectRegion) 
+                               && i.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase));
+
+    private void showDetails(Island island)
+    {
+        selectedIsland = island;
+        
+    }
+
+    private void closeDetails()
+    {
+        selectedIsland = null;
+    }
+};
+
+

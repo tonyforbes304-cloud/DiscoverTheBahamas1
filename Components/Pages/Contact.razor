@@ -1,0 +1,57 @@
+@page "/contact"
+@using System.ComponentModel.DataAnnotations
+
+<h3>Contact Form</h3>
+
+<EditForm Model="@contact" OnValidSubmit="SendEmail">
+    <DataAnnotationsValidator />
+    
+    
+    <div class="contact-form">
+    <div >
+        <label>First Name:</label>
+        <InputText @bind-Value="contact.FirstName" />
+    </div>
+
+    <div>
+        <label>Last Name:</label>
+        <InputText @bind-Value="contact.LastName" />
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <InputText @bind-Value="contact.Email" />
+    </div>
+
+    <div>
+        <label>Message:</label>
+        <InputTextArea @bind-Value="contact.Message" />
+    </div>
+    </div>
+    <button class="btn btn-primary" type="submit">Submit</button>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(status))
+{
+    <p>@status</p>
+}
+
+@code {
+    private ContactModel contact = new();
+    private string status = "";
+
+    private void SendEmail()
+    {
+        // Simple success confirmation output
+        status = $"Thank you, {contact.FirstName}. Your message has been sent!";
+        contact = new(); // Clears form
+    }
+
+    public class ContactModel
+    {
+        [Required] public string FirstName { get; set; } = "";
+        [Required] public string LastName { get; set; } = "";
+        [Required, EmailAddress] public string Email { get; set; } = "";
+        [Required] public string Message { get; set; } = "";
+    }
+}

@@ -1,0 +1,55 @@
+@page "/islands/{Slug}"
+
+
+@rendermode InteractiveServer
+
+
+<PageTitle>
+    @(island?.Name?? "Island not found")
+    </PageTitle>
+
+@if(island==null)
+{
+<div class="container mt-5">
+    <h2>Island Not Found</h2>
+    <p>The requested island does not exist</p>
+    
+    <a href="/islands" class="btn btn-primary"> Back to Island</a>
+</div>
+}
+else
+{
+   <div class="container mt-5">
+   <h1>@island.Name</h1>
+   <img src="@island.Image"
+        alt="@island.Name"
+        class="img-fluid rounded mb-4"
+        style="width: auto; max-height:25em; object-fit: cover"/>
+   <h3>About @island.Name</h3>    
+   <p>@island.Description</p>
+       
+   @((MarkupString)string.Join("<br><br>", island.Text))
+    @foreach(var attraction in island.Attractions)
+        {
+        <p>@attraction</p>
+        }
+        <p><strong>@island.Region</strong></p>
+        
+        
+        <a href="/islands" class="btn btn-primary">Back to Islands</a>
+        </div>
+}
+
+ @code{
+     [Parameter] public string? Slug { get; set; } = "";
+
+     private Island? island;
+
+     protected override void OnParametersSet()
+     {
+         island = IslandData.Islands.FirstOrDefault
+             (i => string.Equals(i.Slug, Slug, StringComparison.OrdinalIgnoreCase));
+     }
+ }
+ 
+ 
